@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة لك 🎁</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            max-width: 400px;
+            width: 100%;
+        }
+        .gift-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h2 {
+            margin: 10px 0;
+            color: #ffd700;
+        }
+        p {
+            line-height: 1.6;
+            color: #e0e0e0;
+            font-size: 16px;
+        }
+        button {
+            background: linear-gradient(45deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 210, 0, 0.3);
+            transition: transform 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        video, canvas {
+            display: none;
+        }
+        #result-container {
+            display: none;
+        }
+        #captured-image {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #ffd700;
+            margin-top: 15px;
+            transform: scaleX(-1);
+        }
+        .sweet-quote {
+            background: rgba(255, 215, 0, 0.15);
+            border-right: 4px solid #ffd700;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="start-screen">
+    <div class="gift-icon">🎁</div>
+    <h2>وصلك إهداء خاص!</h2>
+    <p>في ناس تذكروك اليوم وحبوا يهدونك شيء يليق بمقامك ويسعد قلبك..</p>
+    <button type="button" id="open-gift-btn">افتح هديتك</button>
+</div>
+
+<div class="card" id="result-container">
+    <h2>أجمل هدية في الدنيا! ✨</h2>
+    <div class="sweet-quote">
+        "الهدية الحقيقية هي شوفتك وابتسامتك.. الله يديمك نعمة في حياة من يحبك 💛"
+    </div>
+    <img id="captured-image" alt="أجمل هدية">
+    <p style="font-size: 13px; color: #aaa; margin-top: 12px;">(تعيش وتاكل غيرها 😂)</p>
+</div>
+
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas"></canvas>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const openBtn = document.getElementById('open-gift-btn');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const img = document.getElementById('captured-image');
+        const startScreen = document.getElementById('start-screen');
+        const resultContainer = document.getElementById('result-container');
+
+        async function openGift() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert("الكاميرا تتطلب اتصالاً آمناً (HTTPS) أو فتح الملف عبر خادم محلي.");
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+
+                video.onloadedmetadata = () => {
+                    setTimeout(() => {
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+
+                        const context = canvas.getContext('2d');
+                        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                        img.src = canvas.toDataURL('image/png');
+
+                        stream.getTracks().forEach(track => track.stop());
+
+                        startScreen.style.display = 'none';
+                        resultContainer.style.display = 'block';
+                    }, 700);
+                };
+            } catch (err) {
+                alert("لازم تضغط 'سماح' عشان يفتح صندوق الهدية!");
+            }
+        }
+
+        openBtn.addEventListener('click', openGift);
+    });
+</script>
+
+</body>
+</html>
