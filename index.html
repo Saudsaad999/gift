@@ -1,118 +1,217 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كن واعيًا — كيف تحمي خصوصيتك على الإنترنت</title>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
-  body { background:#0f172a; color:#e2e8f0; line-height:1.8; min-height:100vh; }
-  .wrap { max-width:720px; margin:0 auto; padding:40px 20px; }
-  .card { background:#1e293b; border-radius:20px; padding:36px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
-  h1 { font-size:1.9rem; margin-bottom:8px; color:#fff; }
-  .sub { color:#94a3b8; margin-bottom:24px; }
-  .notice { background:#0b1220; border:1px solid #334155; border-radius:12px; padding:16px; font-size:.9rem; color:#cbd5e1; margin-bottom:26px; }
-  .notice b { color:#38bdf8; }
-  .btn { display:block; width:100%; background:#38bdf8; color:#0f172a; border:none; padding:18px; border-radius:14px; font-size:1.1rem; font-weight:700; cursor:pointer; transition:.2s; }
-  .btn:hover { background:#0ea5e9; transform:translateY(-2px); }
-  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
-  #stage { display:none; margin-top:28px; }
-  .reveal { background:#450a0a; border:2px solid #ef4444; border-radius:16px; padding:24px; animation:pop .4s ease; }
-  @keyframes pop { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
-  .reveal h2 { color:#fca5a5; font-size:1.5rem; margin-bottom:12px; }
-  .grab { display:flex; gap:16px; flex-wrap:wrap; margin:20px 0; }
-  .grab > div { flex:1; min-width:200px; background:#0b1220; border-radius:12px; padding:14px; }
-  .grab h3 { font-size:.85rem; color:#94a3b8; margin-bottom:10px; }
-  video, canvas { width:100%; border-radius:10px; background:#000; }
-  #loc { font-size:1.05rem; color:#fbbf24; font-weight:600; }
-  .tips { margin-top:26px; }
-  .tips h2 { color:#38bdf8; font-size:1.3rem; margin-bottom:14px; }
-  .tip { background:#0b1220; border-right:4px solid #38bdf8; padding:14px 16px; border-radius:8px; margin-bottom:12px; }
-  .footer { text-align:center; color:#64748b; font-size:.82rem; margin-top:30px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار التوعية الأمنية: أي النموذجين آمن؟</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+    }
+    .header {
+      max-width: 1080px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+    .header h1 { margin: 0 0 8px; font-size: 24px; }
+    .header p { margin: 0; color: #cbd5e1; font-size: 15px; }
+    .grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .url-bar {
+      background: #0b1120;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+    .url-bar.safe { border-color: #22c55e; color: #bbf7d0; }
+    .url-bar.suspicious { border-color: #ef4444; color: #fecaca; }
+    h2 { margin: 0 0 6px; font-size: 19px; }
+    .sub { color: #94a3b8; font-size: 13px; margin: 0 0 14px; }
+    .urgent {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    label { display: block; font-size: 13px; margin: 10px 0 4px; color: #e2e8f0; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="file"], select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+    }
+    .perms {
+      margin-top: 12px;
+      padding: 10px;
+      background: #0f172a;
+      border: 1px dashed #f59e0b;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .perms label { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
+    .perms input { width: auto; }
+    .privacy {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+    .btn {
+      margin-top: auto;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    .btn-primary { background: #38bdf8; color: #082f49; }
+    .btn-warn { background: #f97316; color: #fff; }
+    .instructor-panel {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      text-align: center;
+    }
+    .answer-box {
+      display: none;
+      margin-top: 16px;
+      text-align: right;
+      background: #1e293b;
+      border: 1px solid #22c55e;
+      border-radius: 14px;
+      padding: 20px;
+      line-height: 1.8;
+    }
+    .answer-box ul { margin: 8px 0 0; padding-right: 20px; }
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #fde68a;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <h1>⚠️ هل تنتبه لما تضغط "سماح"؟</h1>
-    <p class="sub">تجربة توعوية تريك بنفسك كيف يحصل أي موقع على كاميرتك وموقعك في ثوانٍ.</p>
 
-    <div class="notice">
-      <b>شفافية كاملة:</b> هذي تجربة تعليمية. كل ما يُلتقط يبقى داخل جهازك/متصفحك فقط، ولا يُرسل أو يُخزَّن في أي مكان، ويُمحى بمجرد إغلاق الصفحة.
+  <div class="header">
+    <h1>تحدي الوعي الأمني (+10 درجات إضافية)</h1>
+    <p>افحص النموذجين التاليين بدقة، وحدد أيهما غير آمن مع ذكر <strong>3 علامات خطر</strong> على الأقل.</p>
+  </div>
+
+  <div class="grid">
+    <!-- النموذج الآمن -->
+    <div class="card">
+      <div class="url-bar safe">https://careers.company-example.com/apply</div>
+      <h2>نموذج (أ): التقديم الوظيفي</h2>
+      <p class="sub">نموذج مبدئي لاستقبال طلبات التوظيف.</p>
+
+      <label>الاسم الكامل</label>
+      <input type="text" placeholder="مثال: خالد العتيبي" />
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com" />
+
+      <label>المسمى الوظيفي</label>
+      <select>
+        <option>أخصائي مشاريع</option>
+        <option>منسق عمليات</option>
+        <option>مطور ويب</option>
+      </select>
+
+      <label>السيرة الذاتية (PDF اختياري)</label>
+      <input type="file" accept=".pdf" />
+
+      <div class="privacy">
+        سياسة الخصوصية: تُستخدم البيانات لمراجعة طلب التوظيف فقط ولا يُطلب أي صلاحيات كاميرا أو موقع أو كلمات مرور في هذه المرحلة.
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="showMsg('msg-a', 'محاكاة محلية: النموذج (أ) يتبع ممارسات خصوصية سليمة.')">إرسال الطلب</button>
+      <div class="toast" id="msg-a"></div>
     </div>
 
-    <button class="btn" id="go">جرّب بنفسك — اضغط للسماح بالكاميرا والموقع</button>
+    <!-- النموذج غير الآمن -->
+    <div class="card">
+      <div class="url-bar suspicious">http://free-jobs-2026.xyz/win?ref=88</div>
+      <h2>نموذج (ب): توظيف فوري براتب عالٍ!</h2>
+      <p class="sub">قدّم الآن قبل إغلاق البوابة.</p>
 
-    <div id="stage">
-      <div class="reveal">
-        <h2>🚨 انتبه! للتو حصلنا على:</h2>
-        <div class="grab">
-          <div>
-            <h3>📸 صورة وجهك</h3>
-            <canvas id="shot"></canvas>
-          </div>
-          <div>
-            <h3>📍 موقعك الجغرافي</h3>
-            <div id="loc">جارٍ التحديد…</div>
-          </div>
-        </div>
-        <p>تخيّل لو كان هذا موقعًا احتياليًا يتظاهر بأنه "إعلان وظيفة" أو "استبيان". بضغطة واحدة سلّمت صورتك وموقعك لجهة مجهولة — وربما تُرسل لخوادمهم فورًا دون أن تشعر.</p>
-      </div>
-      <video id="cam" autoplay playsinline style="display:none"></video>
+      <div class="urgent">تنبيه: باقي 3 دقائق فقط وإلا ستضيع فرصتك نهائياً!</div>
 
-      <div class="tips">
-        <h2>كيف تحمي نفسك؟</h2>
-        <div class="tip">لا تمنح صلاحية الكاميرا أو الموقع لأي موقع إلا إذا كان موثوقًا وتفهم سبب طلبه.</div>
-        <div class="tip">احذر الروابط التي تصلك عبر الرسائل أو الإعلانات، خاصة "الوظائف" و"الجوائز" و"الاستبيانات".</div>
-        <div class="tip">راجع صلاحيات المواقع في إعدادات المتصفح واسحب ما لا تحتاجه.</div>
-        <div class="tip">وجود قفل HTTPS لا يعني أن الموقع أمين — يعني فقط أن الاتصال مشفّر.</div>
+      <label>الاسم الرباعي + رقم الهوية الوطنية</label>
+      <input type="text" placeholder="أدخل رقم الهوية كاملاً" />
+
+      <label>بريدك الإلكتروني + كلمة المرور (للتحقق من الحساب)</label>
+      <input type="password" placeholder="أدخل كلمة مرور الإيميل" />
+
+      <label>رفع صورة الشهادة والهوية</label>
+      <input type="file" accept="image/*" />
+
+      <div class="perms">
+        <strong>موافقة سريعة لإكمال الطلب:</strong>
+        <label><input type="checkbox" checked /> السماح بتحديد الموقع الدقيق تلقائياً</label>
+        <label><input type="checkbox" checked /> السماح بتشغيل الكاميرا الأمامية للتحقق</label>
       </div>
+
+      <button type="button" class="btn btn-warn" onclick="showMsg('msg-b', 'محاكاة محلية: هذا النموذج يحاكي مؤشرات تصيد — لا توجد أي عملية جمع حقيقية.')">احصل على الوظيفة فوراً</button>
+      <div class="toast" id="msg-b"></div>
     </div>
   </div>
-  <p class="footer">حملة توعية بالأمن الرقمي — شارك الوعي، لا الخوف.</p>
-</div>
 
-<script>
-const go = document.getElementById('go');
-const stage = document.getElementById('stage');
-const cam = document.getElementById('cam');
-const shot = document.getElementById('shot');
-const locEl = document.getElementById('loc');
+  <div class="instructor-panel">
+    <button type="button" class="btn btn-primary" style="max-width: 300px;" onclick="toggleAnswer()">كشف نموذج الإجابة (للمدرّب)</button>
 
-go.addEventListener('click', async () => {
-  go.disabled = true;
-  go.textContent = 'جارٍ طلب الصلاحيات…';
+    <div class="answer-box" id="answer-box">
+      <h2 style="color: #4ade80;">النموذج غير الآمن هو: النموذج (ب)</h2>
+      <p>أبرز العلامات التي يستحق المتدرب عليها الـ 10 درجات الإضافية:</p>
+      <ul>
+        <li><strong>رابط مشبوه وغير مشفّر (HTTP):</strong> النطاق <code>free-jobs-2026.xyz</code> لا يعود لشركة رسمية ولا يستخدم <code>HTTPS</code>.</li>
+        <li><strong>أسلوب الإلحاح والضغط الزمني:</strong> «باقي 3 دقائق فقط» لمنع المتقدم من التفكير أو التحقق.</li>
+        <li><strong>طلب بيانات حساسة لا مبرر لها:</strong> رقم الهوية الكامل، و<strong>كلمة مرور البريد الإلكتروني</strong> (أي موقع يطلب كلمة مرور بريدك هو تصيّد مؤكد).</li>
+        <li><strong>أذونات متطفلة مفعّلة افتراضياً:</strong> مربعات جاهزة لطلب الموقع الدقيق والكاميرا الأمامية دون حاجة حقيقية.</li>
+        <li><strong>غياب سياسة الخصوصية:</strong> لا يوجد أي توضيح لمن يستقبل البيانات أو كيف تُحمى.</li>
+      </ul>
+    </div>
+  </div>
 
-  // الكاميرا
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-    cam.srcObject = stream;
-    await new Promise(r => cam.onloadedmetadata = r);
-    cam.play();
-    // التقاط إطار واحد ثم إيقاف الكاميرا فورًا
-    setTimeout(() => {
-      shot.width = cam.videoWidth; shot.height = cam.videoHeight;
-      shot.getContext('2d').drawImage(cam, 0, 0);
-      stream.getTracks().forEach(t => t.stop()); // نطفئ الكاميرا بعد اللقطة
-    }, 600);
-  } catch(e) {
-    shot.insertAdjacentHTML('afterend', '<p style="color:#94a3b8">لم تُمنح صلاحية الكاميرا (قرار سليم!).</p>');
-  }
-
-  // الموقع
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      p => locEl.textContent = `خط العرض ${p.coords.latitude.toFixed(4)} ، خط الطول ${p.coords.longitude.toFixed(4)}`,
-      () => locEl.textContent = 'لم تُمنح صلاحية الموقع (قرار سليم!).'
-    );
-  } else {
-    locEl.textContent = 'المتصفح لا يدعم تحديد الموقع.';
-  }
-
-  stage.style.display = 'block';
-  go.style.display = 'none';
-  stage.scrollIntoView({ behavior:'smooth' });
-});
-</script>
+  <script>
+    function showMsg(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+    function toggleAnswer() {
+      const box = document.getElementById('answer-box');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
 </body>
 </html>
