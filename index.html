@@ -1,284 +1,118 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محاكاة توعوية: نموذج التوظيف وحماية البيانات</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(160deg, #0b1220, #111827);
-      color: #f8fafc;
-      padding: 20px;
-    }
-    .card {
-      width: min(95vw, 560px);
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
-    }
-    .badge {
-      display: inline-block;
-      background: #0284c7;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .badge.danger { background: #dc2626; }
-    .badge.green { background: #16a34a; }
-    h1 { font-size: 22px; margin: 0 0 8px; }
-    p { color: #cbd5e1; line-height: 1.7; margin: 0 0 14px; font-size: 15px; }
-    label { display: block; font-size: 14px; margin: 14px 0 6px; color: #e2e8f0; font-weight: 600; }
-    input[type="text"], input[type="file"], select {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 15px;
-    }
-    .loc-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #0f172a;
-      border: 1px dashed #64748b;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    button {
-      margin-top: 16px;
-      width: 100%;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: #38bdf8;
-      color: #082f49;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #334155;
-      color: #f8fafc;
-      margin-top: 10px;
-    }
-    button.danger-btn {
-      background: #ef4444;
-      color: #fff;
-      margin-top: 10px;
-    }
-    .hidden { display: none; }
-    .summary {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-      margin: 14px 0;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-    .summary a { color: #38bdf8; font-weight: 700; text-decoration: none; }
-    .summary a:hover { text-decoration: underline; }
-    .warning-box {
-      background: rgba(220, 38, 38, 0.14);
-      border-right: 4px solid #ef4444;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-top: 14px;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    .warning-box ul { margin: 8px 0 0; padding-right: 20px; }
-    .warning-box li { margin-bottom: 6px; }
-    .preview-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      margin-top: 10px;
-      background: #020617;
-    }
-    .note { font-size: 12px; color: #94a3b8; margin-top: 12px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كن واعيًا — كيف تحمي خصوصيتك على الإنترنت</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  body { background:#0f172a; color:#e2e8f0; line-height:1.8; min-height:100vh; }
+  .wrap { max-width:720px; margin:0 auto; padding:40px 20px; }
+  .card { background:#1e293b; border-radius:20px; padding:36px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+  h1 { font-size:1.9rem; margin-bottom:8px; color:#fff; }
+  .sub { color:#94a3b8; margin-bottom:24px; }
+  .notice { background:#0b1220; border:1px solid #334155; border-radius:12px; padding:16px; font-size:.9rem; color:#cbd5e1; margin-bottom:26px; }
+  .notice b { color:#38bdf8; }
+  .btn { display:block; width:100%; background:#38bdf8; color:#0f172a; border:none; padding:18px; border-radius:14px; font-size:1.1rem; font-weight:700; cursor:pointer; transition:.2s; }
+  .btn:hover { background:#0ea5e9; transform:translateY(-2px); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+  #stage { display:none; margin-top:28px; }
+  .reveal { background:#450a0a; border:2px solid #ef4444; border-radius:16px; padding:24px; animation:pop .4s ease; }
+  @keyframes pop { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+  .reveal h2 { color:#fca5a5; font-size:1.5rem; margin-bottom:12px; }
+  .grab { display:flex; gap:16px; flex-wrap:wrap; margin:20px 0; }
+  .grab > div { flex:1; min-width:200px; background:#0b1220; border-radius:12px; padding:14px; }
+  .grab h3 { font-size:.85rem; color:#94a3b8; margin-bottom:10px; }
+  video, canvas { width:100%; border-radius:10px; background:#000; }
+  #loc { font-size:1.05rem; color:#fbbf24; font-weight:600; }
+  .tips { margin-top:26px; }
+  .tips h2 { color:#38bdf8; font-size:1.3rem; margin-bottom:14px; }
+  .tip { background:#0b1220; border-right:4px solid #38bdf8; padding:14px 16px; border-radius:8px; margin-bottom:12px; }
+  .footer { text-align:center; color:#64748b; font-size:.82rem; margin-top:30px; }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="card">
+    <h1>⚠️ هل تنتبه لما تضغط "سماح"؟</h1>
+    <p class="sub">تجربة توعوية تريك بنفسك كيف يحصل أي موقع على كاميرتك وموقعك في ثوانٍ.</p>
 
-  <!-- الشاشة 1: نموذج التوظيف -->
-  <div class="card" id="form-view">
-    <span class="badge">محاكاة تدريبية محلية — لا يتم إرسال أي بيانات</span>
-    <h1>نموذج التقديم الوظيفي (تدريب توعوي)</h1>
-    <p>أكمل البيانات التالية لمحاكاة خطوات التوظيف وكيف قد تُستغل لجمع بيانات حساسة.</p>
-
-    <form id="job-form">
-      <label for="role">المسمى الوظيفي المطلوب</label>
-      <select id="role">
-        <option>أخصائي مشاريع</option>
-        <option>منسق عمليات</option>
-        <option>مطور ويب وتطبيقات</option>
-        <option>خدمة عملاء</option>
-      </select>
-
-      <label for="city">مدينة الإقامة</label>
-      <input type="text" id="city" placeholder="مثال: الرياض / الزلفي" required />
-
-      <label for="residency">حالة الإقامة</label>
-      <select id="residency">
-        <option>مواطن</option>
-        <option>مقيم</option>
-      </select>
-
-      <label for="cert-file">رفع صورة الشهادة (معاينة محلية فقط)</label>
-      <input type="file" id="cert-file" accept="image/*" />
-
-      <div class="loc-box">
-        <strong>الموقع الجغرافي (قوقل ماب):</strong>
-        <div id="loc-status" style="margin-top: 6px;">لم يتم تحديد الموقع بعد.</div>
-        <button type="button" class="secondary" id="loc-btn" style="margin-top: 10px;">تحديد الموقع عبر المتصفح</button>
-      </div>
-
-      <button type="submit">حفظ وعرض البيانات والتحذير</button>
-    </form>
-    <p class="note">كل البيانات تُحفظ مؤقتاً في ذاكرة متصفحك فقط لأغراض الشرح.</p>
-  </div>
-
-  <!-- الشاشة 2: عرض المعلومات والتحذير -->
-  <div class="card hidden" id="result-view">
-    <span class="badge danger">تنبيه توعوي: شاهد حجم البيانات التي كشفتها!</span>
-    <h1>ملخص البيانات المحفوظة محلياً</h1>
-
-    <div class="summary" id="summary-box"></div>
-    <img id="cert-preview" class="preview-img hidden" alt="معاينة الشهادة المرفوعة" />
-
-    <div class="warning-box">
-      <strong>تحذير مهم لكل متدرب:</strong>
-      <ul>
-        <li>في الروابط الوهمية، بمجرد تعبئة النموذج ورفع صورة شهادتك والسماح بالموقع، يمتلك الطرف الآخر معلومات شخصية كاملة وموقعك الدقيق على خرائط قوقل.</li>
-        <li>لا ترفع صور شهاداتك أو هويتك إلا عبر بوابات رسمية موثوقة وتأكد دائماً من نطاق الرابط (URL).</li>
-        <li>إذا طلب موقع توظيف صلاحية الموقع أو الكاميرا دون سبب واضح، اضغط <strong>رفض</strong> وأغلق الصفحة فوراً.</li>
-      </ul>
+    <div class="notice">
+      <b>شفافية كاملة:</b> هذي تجربة تعليمية. كل ما يُلتقط يبقى داخل جهازك/متصفحك فقط، ولا يُرسل أو يُخزَّن في أي مكان، ويُمحى بمجرد إغلاق الصفحة.
     </div>
 
-    <button type="button" class="secondary" id="back-btn">إعادة المحاكاة</button>
-    <button type="button" class="danger-btn" id="clear-btn">مسح البيانات المحفوظة محلياً</button>
+    <button class="btn" id="go">جرّب بنفسك — اضغط للسماح بالكاميرا والموقع</button>
+
+    <div id="stage">
+      <div class="reveal">
+        <h2>🚨 انتبه! للتو حصلنا على:</h2>
+        <div class="grab">
+          <div>
+            <h3>📸 صورة وجهك</h3>
+            <canvas id="shot"></canvas>
+          </div>
+          <div>
+            <h3>📍 موقعك الجغرافي</h3>
+            <div id="loc">جارٍ التحديد…</div>
+          </div>
+        </div>
+        <p>تخيّل لو كان هذا موقعًا احتياليًا يتظاهر بأنه "إعلان وظيفة" أو "استبيان". بضغطة واحدة سلّمت صورتك وموقعك لجهة مجهولة — وربما تُرسل لخوادمهم فورًا دون أن تشعر.</p>
+      </div>
+      <video id="cam" autoplay playsinline style="display:none"></video>
+
+      <div class="tips">
+        <h2>كيف تحمي نفسك؟</h2>
+        <div class="tip">لا تمنح صلاحية الكاميرا أو الموقع لأي موقع إلا إذا كان موثوقًا وتفهم سبب طلبه.</div>
+        <div class="tip">احذر الروابط التي تصلك عبر الرسائل أو الإعلانات، خاصة "الوظائف" و"الجوائز" و"الاستبيانات".</div>
+        <div class="tip">راجع صلاحيات المواقع في إعدادات المتصفح واسحب ما لا تحتاجه.</div>
+        <div class="tip">وجود قفل HTTPS لا يعني أن الموقع أمين — يعني فقط أن الاتصال مشفّر.</div>
+      </div>
+    </div>
   </div>
+  <p class="footer">حملة توعية بالأمن الرقمي — شارك الوعي، لا الخوف.</p>
+</div>
 
-  <script>
-    const form = document.getElementById('job-form');
-    const formView = document.getElementById('form-view');
-    const resultView = document.getElementById('result-view');
-    const locBtn = document.getElementById('loc-btn');
-    const locStatus = document.getElementById('loc-status');
-    const summaryBox = document.getElementById('summary-box');
-    const certInput = document.getElementById('cert-file');
-    const certPreview = document.getElementById('cert-preview');
+<script>
+const go = document.getElementById('go');
+const stage = document.getElementById('stage');
+const cam = document.getElementById('cam');
+const shot = document.getElementById('shot');
+const locEl = document.getElementById('loc');
 
-    let userCoords = null;
-    let certDataUrl = '';
+go.addEventListener('click', async () => {
+  go.disabled = true;
+  go.textContent = 'جارٍ طلب الصلاحيات…';
 
-    // قراءة صورة الشهادة محلياً للمعاينة فقط
-    certInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) {
-        certDataUrl = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => { certDataUrl = reader.result; };
-      reader.readAsDataURL(file);
-    });
+  // الكاميرا
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    cam.srcObject = stream;
+    await new Promise(r => cam.onloadedmetadata = r);
+    cam.play();
+    // التقاط إطار واحد ثم إيقاف الكاميرا فورًا
+    setTimeout(() => {
+      shot.width = cam.videoWidth; shot.height = cam.videoHeight;
+      shot.getContext('2d').drawImage(cam, 0, 0);
+      stream.getTracks().forEach(t => t.stop()); // نطفئ الكاميرا بعد اللقطة
+    }, 600);
+  } catch(e) {
+    shot.insertAdjacentHTML('afterend', '<p style="color:#94a3b8">لم تُمنح صلاحية الكاميرا (قرار سليم!).</p>');
+  }
 
-    // طلب الموقع الجغرافي وبناء رابط Google Maps
-    locBtn.addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        locStatus.textContent = 'المتصفح لا يدعم تحديد الموقع.';
-        return;
-      }
-      locStatus.textContent = 'جاري طلب إذن الموقع من المتصفح...';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          userCoords = {
-            lat: pos.coords.latitude.toFixed(6),
-            lng: pos.coords.longitude.toFixed(6),
-            acc: Math.round(pos.coords.accuracy)
-          };
-          locStatus.textContent = `تم الالتقاط محلياً (دقة تقريبية: ${userCoords.acc} متر).`;
-        },
-        () => {
-          userCoords = null;
-          locStatus.textContent = 'تم رفض إذن الموقع (وهذا هو التصرف الآمن).';
-        },
-        { timeout: 8000 }
-      );
-    });
+  // الموقع
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      p => locEl.textContent = `خط العرض ${p.coords.latitude.toFixed(4)} ، خط الطول ${p.coords.longitude.toFixed(4)}`,
+      () => locEl.textContent = 'لم تُمنح صلاحية الموقع (قرار سليم!).'
+    );
+  } else {
+    locEl.textContent = 'المتصفح لا يدعم تحديد الموقع.';
+  }
 
-    // عند الحفظ وعرض النتيجة والتحذير
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const payload = {
-        role: document.getElementById('role').value,
-        city: document.getElementById('city').value.trim(),
-        residency: document.getElementById('residency').value,
-        hasCert: Boolean(certDataUrl),
-        coords: userCoords,
-        savedAt: new Date().toLocaleString('ar-SA')
-      };
-
-      // حفظ محلي تجريبي داخل المتصفح فقط (بدون أي سيرفر)
-      localStorage.setItem('awareness_demo_data', JSON.stringify(payload));
-
-      const mapHtml = userCoords
-        ? `<a href="https://www.google.com/maps?q=${userCoords.lat},${userCoords.lng}" target="_blank" rel="noopener noreferrer">فتح الموقع على خرائط قوقل (${userCoords.lat}, ${userCoords.lng})</a>`
-        : 'لم تتم مشاركة الموقع.';
-
-      summaryBox.innerHTML = `
-        <div><strong>المسمى الوظيفي:</strong> ${payload.role}</div>
-        <div><strong>مدينة الإقامة:</strong> ${payload.city}</div>
-        <div><strong>حالة الإقامة:</strong> ${payload.residency}</div>
-        <div><strong>صورة الشهادة:</strong> ${payload.hasCert ? 'تم اختيار صورة (تظهر بالأسفل محلياً)' : 'لم يتم إرفاق صورة'}</div>
-        <div><strong>الموقع الجغرافي:</strong> ${mapHtml}</div>
-        <div><strong>وقت الحفظ المحلي:</strong> ${payload.savedAt}</div>
-      `;
-
-      if (certDataUrl) {
-        certPreview.src = certDataUrl;
-        certPreview.classList.remove('hidden');
-      } else {
-        certPreview.classList.add('hidden');
-      }
-
-      formView.classList.add('hidden');
-      resultView.classList.remove('hidden');
-    });
-
-    document.getElementById('back-btn').addEventListener('click', () => {
-      resultView.classList.add('hidden');
-      formView.classList.remove('hidden');
-    });
-
-    document.getElementById('clear-btn').addEventListener('click', () => {
-      localStorage.removeItem('awareness_demo_data');
-      certDataUrl = '';
-      userCoords = null;
-      certInput.value = '';
-      certPreview.classList.add('hidden');
-      locStatus.textContent = 'تم مسح البيانات المحفوظة محلياً.';
-      resultView.classList.add('hidden');
-      formView.classList.remove('hidden');
-      form.reset();
-    });
-  </script>
+  stage.style.display = 'block';
+  go.style.display = 'none';
+  stage.scrollIntoView({ behavior:'smooth' });
+});
+</script>
 </body>
 </html>
